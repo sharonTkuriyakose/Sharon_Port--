@@ -105,13 +105,6 @@ const Hero = () => {
             <LinkedinIcon className="w-4.5 h-4.5" />
           </a>
           <a 
-            href={`mailto:${portfolioData.personal.email}`}
-            className="text-[#94a3b8] hover:text-white transition-colors"
-            aria-label="Email"
-          >
-            <Mail className="w-4.5 h-4.5" />
-          </a>
-          <a 
             href={portfolioData.personal.whatsapp}
             target="_blank" 
             rel="noopener noreferrer"

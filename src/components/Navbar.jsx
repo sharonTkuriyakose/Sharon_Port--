@@ -52,7 +52,7 @@ const Navbar = () => {
         ? 'py-4 bg-dark-bg/75 dark:bg-dark-bg/75 border-b border-dark-border/40 backdrop-blur-md shadow-lg' 
         : 'py-6 bg-transparent'
     }`}>
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+      <div className="w-full px-8 md:px-16 lg:px-24 flex justify-between items-center">
         
         {/* Brand/Logo */}
         <a 
