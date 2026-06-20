@@ -70,6 +70,9 @@ const About = () => {
             <p>
               I also enjoy programming in Java, which I utilize to build efficient algorithms and data-driven systems. Driven by the challenge of turning ideas into clean, functional code, I am constantly learning and evolving to build technology that makes a meaningful impact.
             </p>
+            <p>
+              I have a strong foundational knowledge in Computer Networks and Operating Systems, which empowers me to understand the deeper layers of software architecture and system performance. Combined with my proficiency in building and handling APIs, I am able to construct robust, well-connected applications that communicate seamlessly across distributed networks.
+            </p>
           </div>
         </div>
 

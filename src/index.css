@@ -12,8 +12,6 @@
   
   body {
     @apply bg-dark-bg text-dark-text transition-colors duration-500 overflow-x-hidden antialiased;
-    /* Custom cursor hide on hoverable devices */
-    cursor: none;
   }
 
   /* Light theme overrides */
@@ -21,9 +19,6 @@
     @apply bg-light-bg text-light-text;
   }
 
-  .light a, .light button, .light input, .light textarea, .light select {
-    cursor: none; /* keep custom cursor */
-  }
 }
 
 /* Custom Scrollbar */

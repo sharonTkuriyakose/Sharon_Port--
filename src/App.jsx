@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/Navbar';
 import ThreeCanvas from './components/ThreeCanvas';
-import CustomCursor from './components/CustomCursor';
 import Hero from './sections/Hero';
 import About from './sections/About';
 import Skills from './sections/Skills';
@@ -49,9 +48,6 @@ function App() {
         </div>
       ) : (
         <div className="relative min-h-screen text-dark-text dark:text-dark-text transition-colors duration-500 selection:bg-primary/30 selection:text-white">
-          
-          {/* Custom Cursor follower */}
-          <CustomCursor />
 
           {/* Three.js Interactive Star Particle Background */}
           <ThreeCanvas />
