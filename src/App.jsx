@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
+import Loader from './components/Loader';
 import Navbar from './components/Navbar';
 import ThreeCanvas from './components/ThreeCanvas';
 import Hero from './sections/Hero';
@@ -13,41 +14,12 @@ import Footer from './components/Footer';
 function App() {
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    // Premium loading sequence delay
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 1200);
-
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
     <ThemeProvider>
       {/* Visual Loader Overlay */}
-      {loading ? (
-        <div className="fixed inset-0 z-50 bg-[#05070f] flex flex-col justify-center items-center font-mono">
-          <div className="text-xl font-bold tracking-widest text-primary mb-4 animate-pulse uppercase">
-            SHARON_PORTFOLIO.SYS
-          </div>
-          <div className="w-48 h-1 bg-dark-border rounded-full overflow-hidden relative">
-            <div className="absolute top-0 left-0 h-full bg-primary w-1/2 rounded-full animate-infinite-loading" />
-          </div>
-          <span className="text-[10px] text-dark-text/30 uppercase tracking-widest mt-4">BOOTING_UP...</span>
-          
-          <style>{`
-            @keyframes infinite-loading {
-              0% { left: -50%; width: 30%; }
-              50% { width: 40%; }
-              100% { left: 110%; width: 20%; }
-            }
-            .animate-infinite-loading {
-              animation: infinite-loading 1.2s infinite linear;
-            }
-          `}</style>
-        </div>
-      ) : (
-        <div className="relative min-h-screen text-dark-text dark:text-dark-text transition-colors duration-500 selection:bg-primary/30 selection:text-white">
+      {loading && <Loader onComplete={() => setLoading(false)} />}
+
+      <div className="relative min-h-screen text-dark-text dark:text-dark-text transition-colors duration-500 selection:bg-primary/30 selection:text-white">
 
           {/* Three.js Interactive Star Particle Background */}
           <ThreeCanvas />
@@ -147,7 +119,6 @@ function App() {
           `}</style>
 
         </div>
-      )}
     </ThemeProvider>
   );
 }

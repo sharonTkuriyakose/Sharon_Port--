@@ -39,11 +39,11 @@ const Services = () => {
 
   const getIcon = (iconName) => {
     switch (iconName) {
-      case 'Layers': return <Layers className="w-5 h-5 text-primary" />;
-      case 'Shield': return <Shield className="w-5 h-5 text-primary" />;
-      case 'Box': return <Box className="w-5 h-5 text-primary" />;
-      case 'Database': return <Database className="w-5 h-5 text-primary" />;
-      default: return <Layers className="w-5 h-5 text-primary" />;
+      case 'Layers': return <Layers className="w-6 h-6 text-primary" />;
+      case 'Shield': return <Shield className="w-6 h-6 text-primary" />;
+      case 'Box': return <Box className="w-6 h-6 text-primary" />;
+      case 'Database': return <Database className="w-6 h-6 text-primary" />;
+      default: return <Layers className="w-6 h-6 text-primary" />;
     }
   };
 
@@ -68,45 +68,45 @@ const Services = () => {
       {/* Left side: Content area matching the other slides */}
       <div 
         ref={textRef}
-        className="relative z-20 max-w-2xl w-full flex flex-col justify-between py-4 text-white"
+        className="relative z-20 max-w-3xl lg:max-w-4xl w-full flex flex-col justify-between py-6 text-white"
       >
         
         {/* Slide-like Header */}
         <div className="mb-8 select-none flex flex-col items-start gap-2">
-          <span className="text-[11px] font-mono tracking-widest text-[#94a3b8]/70 uppercase">
+          <span className="text-xs font-mono tracking-widest text-[#94a3b8]/80 uppercase">
             // EXPERTISE
           </span>
-          <h2 className="text-4xl md:text-5xl font-black tracking-widest uppercase text-white">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-widest uppercase text-white">
             SERVICES
           </h2>
-          <span className="text-xs font-mono tracking-wider text-primary">
+          <span className="text-xs sm:text-sm font-mono tracking-wider text-primary font-semibold">
             WHAT_I_DELIVER
           </span>
-          <div className="w-16 h-[1px] bg-white/20 mt-3" />
+          <div className="w-20 h-[1.5px] bg-white/30 mt-3" />
         </div>
 
-        {/* Minimalist Cards Grid (staggered 2x2 grid) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+        {/* Larger Cards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 w-full">
           {portfolioData.services.map((service, idx) => (
             <div 
               key={idx}
-              className="relative p-6 rounded-lg border border-white/10 hover:border-white/40 bg-white/[0.01] hover:bg-white/[0.03] transition-all duration-300 group flex flex-col justify-between min-h-[190px]"
+              className="relative p-7 sm:p-8 rounded-xl border border-white/15 hover:border-white/50 bg-white/[0.02] hover:bg-white/[0.05] transition-all duration-300 group flex flex-col justify-between min-h-[220px] shadow-lg"
             >
               <div>
-                <div className="mb-4 inline-flex p-2.5 rounded border border-white/10 bg-[#030406]">
+                <div className="mb-5 inline-flex p-3 rounded-lg border border-white/15 bg-[#030406] shadow-sm">
                   {getIcon(service.icon)}
                 </div>
 
-                <h3 className="text-sm font-bold text-white mb-2 uppercase tracking-wide">
+                <h3 className="text-base sm:text-lg font-bold text-white mb-2.5 uppercase tracking-wide group-hover:text-primary transition-colors">
                   {service.title}
                 </h3>
 
-                <p className="text-[11px] text-[#94a3b8]/60 leading-relaxed font-sans">
+                <p className="text-xs sm:text-sm text-white/80 leading-relaxed font-sans">
                   {service.description}
                 </p>
               </div>
 
-              <div className="flex justify-between items-center border-t border-white/10 pt-3 mt-4 text-[9px] font-mono text-[#94a3b8]/30 group-hover:text-primary transition-colors">
+              <div className="flex justify-between items-center border-t border-white/10 pt-3 mt-5 text-[10px] sm:text-[11px] font-mono text-[#94a3b8]/50 group-hover:text-primary transition-colors tracking-wider">
                 <span>0{idx+1} // MODULE</span>
                 <span>SECURE</span>
               </div>

@@ -156,6 +156,29 @@ const Skills = () => {
               </div>
             </div>
 
+            {/* Certifications list */}
+            {portfolioData.certifications && (
+              <div>
+                <h3 className="text-xs font-bold tracking-widest text-[#94a3b8] uppercase mb-8 font-mono">
+                  // CERTIFICATIONS
+                </h3>
+
+                <div className="relative pl-6 border-l border-white/20 space-y-6">
+                  {portfolioData.certifications.map((cert, idx) => (
+                    <div key={idx} className="relative">
+                      <div className="absolute -left-[29px] top-1 w-3.5 h-3.5 rounded-full bg-[#030406] border border-primary flex items-center justify-center">
+                        <div className="w-1.5 h-1.5 rounded-full bg-primary" />
+                      </div>
+                      
+                      <span className="text-[10px] font-mono tracking-wider text-primary font-semibold block">{cert.year}</span>
+                      <h4 className="text-sm font-bold text-white mt-0.5 tracking-wide">{cert.title}</h4>
+                      <p className="text-[10px] text-[#94a3b8]/60 font-mono uppercase mt-0.5">{cert.issuer}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
           </div>
 
           {/* ================= COLUMN 3: WHAT CAN I DO / HOBBIES ================= */}

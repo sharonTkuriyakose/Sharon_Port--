@@ -16,7 +16,7 @@ const Projects = () => {
   const textRef = useRef(null);
   const imageRef = useRef(null);
 
-  const categories = ['All', 'Security', 'AI', '3D & E-commerce'];
+  const categories = ['All', 'Security', 'AI', 'AI & Analytics'];
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -75,44 +75,44 @@ const Projects = () => {
       {/* Left side: Content area matching other slides */}
       <div 
         ref={textRef}
-        className="relative z-20 max-w-2xl w-full flex flex-col justify-between py-4 text-white"
+        className="relative z-20 max-w-3xl lg:max-w-4xl w-full flex flex-col justify-between py-6 text-white"
       >
         
         {/* Slide-like Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8 select-none">
           <div className="flex flex-col items-start gap-2">
-            <span className="text-[11px] font-mono tracking-widest text-[#94a3b8]/70 uppercase">
+            <span className="text-xs font-mono tracking-widest text-[#94a3b8]/80 uppercase">
               // WORK SHOWCASE
             </span>
-            <h2 className="text-4xl md:text-5xl font-black tracking-widest uppercase text-white">
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-widest uppercase text-white">
               PROJECTS
             </h2>
-            <div className="w-16 h-[1px] bg-white/20 mt-3" />
+            <div className="w-20 h-[1.5px] bg-white/30 mt-3" />
           </div>
 
-          {/* Search Inputs (JASON MARTIN clean boxes) */}
-          <div className="relative w-full sm:w-64">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94a3b8]/40" />
+          {/* Search Inputs (clean boxes) */}
+          <div className="relative w-full sm:w-72">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-[#94a3b8]/60" />
             <input
               type="text"
               placeholder="SEARCH WORK..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-11 pr-4 py-2.5 rounded-full border border-white/10 bg-[#030406] focus:border-white text-white text-xs focus:outline-none focus:ring-0 transition-all font-mono uppercase tracking-wider"
+              className="w-full pl-12 pr-4 py-3 rounded-full border border-white/20 bg-[#030406] focus:border-white text-white text-xs sm:text-sm focus:outline-none focus:ring-0 transition-all font-mono uppercase tracking-wider"
             />
           </div>
         </div>
 
         {/* Category Filters */}
-        <div className="flex flex-wrap items-center gap-2 mb-6 select-none">
+        <div className="flex flex-wrap items-center gap-2.5 mb-8 select-none">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-5 py-1.5 rounded-full text-[9px] font-mono tracking-widest transition-all duration-300 ${
+              className={`px-5 py-2 rounded-full text-xs font-mono tracking-widest transition-all duration-300 ${
                 selectedCategory === cat
-                  ? 'bg-white text-black font-bold'
-                  : 'border border-white/10 bg-white/[0.02] text-[#94a3b8]/60 hover:border-white hover:text-white'
+                  ? 'bg-white text-black font-bold shadow-md'
+                  : 'border border-white/20 bg-white/[0.03] text-[#94a3b8]/80 hover:border-white hover:text-white'
               }`}
             >
               {cat.toUpperCase()}
@@ -120,22 +120,22 @@ const Projects = () => {
           ))}
         </div>
 
-        {/* Projects list/grid inside left content area */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+        {/* Projects list/grid inside left content area with larger cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 w-full">
           {filteredProjects.map((project) => (
             <div
               key={project.id}
               onClick={() => setActiveCaseStudy(project)}
-              className="group cursor-pointer relative rounded-lg border border-white/10 hover:border-white/40 bg-white/[0.01] hover:bg-white/[0.03] p-5 flex flex-col justify-between overflow-hidden transition-all duration-300 hover:-translate-y-0.5 min-h-[170px]"
+              className="group cursor-pointer relative rounded-xl border border-white/15 hover:border-white/50 bg-white/[0.02] hover:bg-white/[0.05] p-6 sm:p-7 flex flex-col justify-between overflow-hidden transition-all duration-300 hover:-translate-y-0.5 min-h-[200px] shadow-lg"
             >
               
               <div>
                 {/* Tech tag and top links */}
-                <div className="flex justify-between items-center mb-3">
-                  <span className="text-[8px] font-mono tracking-widest text-[#94a3b8] uppercase font-bold px-2 py-0.5 border border-white/10 bg-[#030406]">
+                <div className="flex justify-between items-center mb-4">
+                  <span className="text-[10px] sm:text-xs font-mono tracking-wider text-[#94a3b8] uppercase font-bold px-3 py-1 rounded border border-white/15 bg-[#030406]">
                     {project.category}
                   </span>
-                  <div className="flex items-center gap-3 text-[#94a3b8]/60 z-20">
+                  <div className="flex items-center gap-3.5 text-[#94a3b8]/70 z-20">
                     <a 
                       href={project.github} 
                       target="_blank" 
@@ -144,7 +144,7 @@ const Projects = () => {
                       className="hover:text-white transition-colors"
                       title="GitHub"
                     >
-                      <GithubIcon className="w-3.5 h-3.5" />
+                      <GithubIcon className="w-4.5 h-4.5" />
                     </a>
                     <a 
                       href={project.live} 
@@ -154,26 +154,26 @@ const Projects = () => {
                       className="hover:text-white transition-colors"
                       title="Live Demo"
                     >
-                      <ExternalLink className="w-3.5 h-3.5" />
+                      <ExternalLink className="w-4.5 h-4.5" />
                     </a>
                   </div>
                 </div>
 
-                <h3 className="text-sm font-bold text-white mb-2 uppercase tracking-wide group-hover:text-primary transition-colors">
+                <h3 className="text-base sm:text-lg md:text-xl font-bold text-white mb-2.5 uppercase tracking-wide group-hover:text-primary transition-colors">
                   {project.title}
                 </h3>
 
-                <p className="text-[11px] text-[#94a3b8]/60 leading-relaxed font-sans line-clamp-3">
+                <p className="text-xs sm:text-sm text-white/80 leading-relaxed font-sans line-clamp-3">
                   {project.description}
                 </p>
               </div>
 
               {/* Bottom stats & details trigger */}
-              <div className="flex items-center justify-between border-t border-white/10 pt-3 mt-4">
-                <span className="text-[8px] font-mono text-[#94a3b8]/40 group-hover:text-white transition-colors uppercase tracking-widest">
+              <div className="flex items-center justify-between border-t border-white/10 pt-3.5 mt-5">
+                <span className="text-[10px] sm:text-[11px] font-mono text-[#94a3b8]/60 group-hover:text-primary transition-colors uppercase tracking-widest font-semibold">
                   VIEW_CASE_STUDY
                 </span>
-                <Sparkles className="w-3.5 h-3.5 text-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <Sparkles className="w-4 h-4 text-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
 
             </div>
