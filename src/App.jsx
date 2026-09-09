@@ -19,7 +19,9 @@ function App() {
       {/* Visual Loader Overlay */}
       {loading && <Loader onComplete={() => setLoading(false)} />}
 
-      <div className="relative min-h-screen text-dark-text dark:text-dark-text transition-colors duration-500 selection:bg-primary/30 selection:text-white">
+      {/* Only render background 3D WebGL and portfolio once loader finishes */}
+      {!loading && (
+        <div className="relative min-h-screen text-dark-text dark:text-dark-text transition-colors duration-500 selection:bg-primary/30 selection:text-white animate-fade-in">
 
           {/* Three.js Interactive Star Particle Background */}
           <ThreeCanvas />
@@ -119,6 +121,7 @@ function App() {
           `}</style>
 
         </div>
+      )}
     </ThemeProvider>
   );
 }
