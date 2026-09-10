@@ -256,35 +256,37 @@ const Projects = () => {
               <div className="pt-4 border-t border-white/10">
                 <h4 className="text-[9px] font-mono tracking-widest text-[#94a3b8]/40 uppercase mb-3">Technology Stack</h4>
                 <div className="flex flex-wrap gap-2">
-                  {activeCaseStudy.tech.map((tag, idx) => (
+                  {activeCaseStudy.tech.map((t, idx) => (
                     <span 
                       key={idx} 
-                      className="px-2.5 py-1 text-[9px] font-mono rounded bg-white/5 border border-white/10 text-white/70"
+                      className="px-2.5 py-1 rounded border border-white/10 bg-white/[0.02] text-[10px] font-mono text-[#94a3b8]"
                     >
-                      {tag.toUpperCase()}
+                      {t}
                     </span>
                   ))}
                 </div>
               </div>
             </div>
 
-            {/* Modal actions */}
-            <div className="flex justify-end gap-4 border-t border-white/10 pt-6 mt-4">
-              <a 
-                href={activeCaseStudy.github} 
-                target="_blank" 
+            {/* Bottom Actions */}
+            <div className="pt-4 border-t border-white/10 flex items-center justify-end gap-3">
+              <a
+                href={activeCaseStudy.github}
+                target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-2.5 rounded-full border border-white/10 hover:border-white hover:bg-white hover:text-black text-[10px] font-mono font-bold tracking-widest uppercase transition-all"
+                className="px-4 py-2 rounded border border-white/10 hover:border-white text-[10px] font-mono text-white flex items-center gap-2 transition-all"
               >
-                SOURCE_CODE
+                <GithubIcon className="w-3.5 h-3.5" />
+                <span>SOURCE_CODE</span>
               </a>
-              <a 
-                href={activeCaseStudy.live} 
-                target="_blank" 
+              <a
+                href={activeCaseStudy.live}
+                target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-2.5 rounded-full bg-primary text-dark-bg text-[10px] font-mono font-bold tracking-widest uppercase hover:bg-white hover:text-black transition-all"
+                className="px-4 py-2 rounded bg-white text-black hover:bg-primary font-bold text-[10px] font-mono flex items-center gap-2 transition-all"
               >
-                LIVE_DEMO
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>LIVE_DEMO</span>
               </a>
             </div>
 

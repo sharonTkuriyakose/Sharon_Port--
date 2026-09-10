@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { MapPin, GraduationCap, Code2 } from 'lucide-react';
+import AnimatedCounter from '../components/AnimatedCounter';
 
 const About = () => {
   const containerRef = useRef(null);
@@ -105,15 +106,30 @@ const About = () => {
             {/* Quick Stats Highlights: Significantly larger and more visible */}
             <div className="grid grid-cols-3 gap-4 sm:gap-6 max-w-xl py-3">
               <div className="p-4 sm:p-5 rounded-2xl bg-white/[0.05] border border-white/15 backdrop-blur-sm flex flex-col text-white shadow-lg">
-                <span className="text-2xl sm:text-3xl lg:text-4xl font-black font-mono text-white">8.05</span>
+                <AnimatedCounter
+                  target={8.05}
+                  decimals={2}
+                  duration={1.8}
+                  className="text-2xl sm:text-3xl lg:text-4xl font-black font-mono text-white"
+                />
                 <span className="text-xs sm:text-sm font-mono mt-1 text-white/90 font-medium">B.Tech IT CGPA</span>
               </div>
               <div className="p-4 sm:p-5 rounded-2xl bg-white/[0.05] border border-white/15 backdrop-blur-sm flex flex-col text-white shadow-lg">
-                <span className="text-2xl sm:text-3xl lg:text-4xl font-black font-mono text-white">3+</span>
+                <AnimatedCounter
+                  target={3}
+                  suffix="+"
+                  duration={1.4}
+                  className="text-2xl sm:text-3xl lg:text-4xl font-black font-mono text-white"
+                />
                 <span className="text-xs sm:text-sm font-mono mt-1 text-white/90 font-medium">Major Projects</span>
               </div>
               <div className="p-4 sm:p-5 rounded-2xl bg-white/[0.05] border border-white/15 backdrop-blur-sm flex flex-col text-white shadow-lg">
-                <span className="text-2xl sm:text-3xl lg:text-4xl font-black font-mono text-white">12+</span>
+                <AnimatedCounter
+                  target={12}
+                  suffix="+"
+                  duration={1.6}
+                  className="text-2xl sm:text-3xl lg:text-4xl font-black font-mono text-white"
+                />
                 <span className="text-xs sm:text-sm font-mono mt-1 text-white/90 font-medium">Skills Mastered</span>
               </div>
             </div>

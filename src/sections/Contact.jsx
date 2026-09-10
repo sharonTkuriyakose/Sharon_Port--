@@ -334,11 +334,7 @@ const Contact = () => {
                 {errors.message && <span className="text-xs font-mono text-red-400 mt-0.5">{errors.message}</span>}
               </div>
 
-              {/* Target Notice Info */}
-              <div className="p-3 rounded-lg bg-white/[0.02] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] font-mono text-[#94a3b8]">
-                <span>Routing to: <strong className="text-white">{ownerEmail}</strong> & <strong className="text-emerald-400">WhatsApp ({ownerPhone})</strong></span>
-                <span className="text-emerald-400 font-bold">● DIRECT LINK READY</span>
-              </div>
+
 
               {/* Submit Button */}
               <button
